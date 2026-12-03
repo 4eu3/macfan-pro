@@ -247,6 +247,12 @@ private struct PopoverMenuRow: View {
         nonmutating set { _hovered.wrappedValue = newValue }
     }
 
+    init(title: String, symbol: String, action: @escaping () -> Void) {
+        self.title = title
+        self.symbol = symbol
+        self.action = action
+    }
+
     var body: some View {
         Button(action: action) {
             HStack(spacing: 8) {
