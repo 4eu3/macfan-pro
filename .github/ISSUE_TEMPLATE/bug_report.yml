@@ -1,0 +1,57 @@
+name: 🐛 Bug report
+description: Report a crash, UI problem or incorrect sensor reading
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please include enough detail to reproduce it.
+  - type: input
+    id: mac
+    attributes:
+      label: Mac model
+      description: Output of `sysctl -n hw.model`
+      placeholder: Mac16,10
+    validations:
+      required: true
+  - type: input
+    id: chip
+    attributes:
+      label: Chip and macOS version
+      placeholder: Apple M4 / macOS 27.0.1
+    validations:
+      required: true
+  - type: dropdown
+    id: helper
+    attributes:
+      label: Is the fan helper installed?
+      options:
+        - "Yes"
+        - "No"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the expected result and actual result.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / screenshots
+      description: Remove personal data before pasting. Helper log: `/var/log/macfanpro-helper.log`.
+      render: shell

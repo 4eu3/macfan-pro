@@ -1,0 +1,13 @@
+.DS_Store
+.cache/
+.build-cache/
+.build-sdk/
+.build/
+Build/
+build/
+dist/
+.tools/
+.ghconfig/
+*.o
+*.xcuserstate
+DerivedData/

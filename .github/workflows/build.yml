@@ -1,0 +1,33 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build macOS app
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build
+        run: ./build.sh
+
+      - name: Verify bundle
+        run: |
+          codesign --verify --deep --strict Build/MacFanPro.app
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Build/MacFanPro.app/Contents/Info.plist
+
+      - name: Upload app bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: MacFanPro-app
+          path: Build/MacFanPro.app
